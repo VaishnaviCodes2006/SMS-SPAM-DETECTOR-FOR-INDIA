@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailGaurdAI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#091326;color:#fff;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.5rem;background:#f4f8fe;color:#24334d}
+.logo{font-size:1.25rem;font-weight:700;color:inherit;text-decoration:none}.logo span{color:#1673d1}
+header form{display:flex;gap:.75rem;align-items:center;margin:0}
+main{display:flex;flex-wrap:wrap;gap:3rem;justify-content:center;align-items:center;max-width:68rem;margin:0 auto;padding:3rem 1.25rem}
+.hero{flex:1 1 20rem}
+h1{font-size:clamp(2.5rem,6vw,4.25rem);line-height:1.1;margin:0 0 1rem}h1 span,.hero p{color:#aab6c9}
+.card{flex:1 1 20rem;max-width:28rem;padding:1.75rem;background:#fff;color:#152238;border-radius:1.5rem}
+.card h2{margin:0 0 1rem;font-size:1.3rem}
+label{display:block;margin:.75rem 0 .25rem}
+input,textarea{width:100%;padding:.75rem;font:inherit;border:1px solid #c5d3e6;border-radius:.75rem;background:#eef4fc;color:inherit}
+textarea{min-height:8rem;resize:vertical}
+.btn{display:inline-block;padding:.65rem 1.4rem;font:600 1rem inherit;background:#0668c9;color:#fff;border:0;border-radius:2rem;cursor:pointer;text-decoration:none}
+.card .btn{margin-top:1rem}
+:focus-visible{outline:3px solid #4ea3ff;outline-offset:2px}
+.result{margin-top:1.25rem;padding:1rem;border-radius:1rem;border:1px solid}
+.result h3{margin:0}.result p{margin:0}
+.spam{background:#fdf0f1;color:#c4101d}.ham{background:#edf9f2;color:#0e6b3c}
+.error{color:#c4101d}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="{{ url_for('index') }}">Mail<span>Gaurd</span>AI</a>
+  {% if session.user %}
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <span>{{ session.user }}</span><button class="btn">Sign out</button>
+  </form>
+  {% else %}<a class="btn" href="{{ url_for('login') }}">Sign in</a>{% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

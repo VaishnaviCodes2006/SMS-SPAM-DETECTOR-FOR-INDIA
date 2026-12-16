@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>That text feels off. <span>Check it first.</span></h1>
+  <p>Find out whether an SMS looks like spam before you tap or reply.</p>
+  {% if not session.user %}<a class="btn" href="{{ url_for('login') }}">Check a message</a>{% endif %}
+</div>
+{% if session.user %}
+<section class="card">
+  <h2>Message check</h2>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="message">A message you received</label>
+    <textarea id="message" name="message" maxlength="{{ max_chars }}" required>{{ message }}</textarea>
+    <button class="btn">Check message</button>
+  </form>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if result %}
+  <div class="result {{ result.label }}" role="status">
+    <h3>{{ "Looks suspicious" if result.label == "spam" else "Looks safe (not spam)" }}</h3>
+    <p>Spam score: {{ "%.0f"|format(result.spam_probability * 100) }}%</p>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
